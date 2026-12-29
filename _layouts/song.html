@@ -6,23 +6,18 @@ layout: default
 
   <header class="song-header">
     <h1 class="song-title">{{ page.title }}</h1>
-    <div class="song-meta">
-      {% if page.date %}
-        <time datetime="{{ page.date | date_to_xmlschema }}" class="song-date">
-          {{ page.date | date: "%-d %B %Y" }}
-        </time>
-      {% endif %}
-      {% if page.tags and page.tags.size > 0 %}
+    {% if page.date %}
+      <div class="song-copyright">&copy; {{ page.date | date: "%Y" }} {{ site.author }}</div>
+    {% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+      <div class="song-meta">
         <div class="song-tags">
           {% for tag in page.tags %}
             {% assign encoded_tag = tag | url_encode %}
             <a href="{{ '/tags/?tag=' | append: encoded_tag | relative_url }}" class="tag tag-link">{{ tag }}</a>
           {% endfor %}
         </div>
-      {% endif %}
-    </div>
-    {% if page.copyright_date %}
-      <div class="song-copyright">&copy; {{ page.copyright_date }} {{ site.author }}</div>
+      </div>
     {% endif %}
   </header>
 

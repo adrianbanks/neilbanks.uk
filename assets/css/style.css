@@ -383,7 +383,7 @@ body {
 }
 
 .song-copyright {
-  margin-top: 0.4rem;
+  margin-bottom: 0.5rem;
   color: var(--muted);
   font-size: 0.85rem;
 }
