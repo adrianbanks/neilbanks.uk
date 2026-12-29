@@ -11,6 +11,7 @@ A simple Jekyll website for sharing songs, audio/video embeds, and lyrics, deplo
 ---
 title: "My New Song"
 date: 2026-03-15
+copyright_date: 2026
 youtube: "https://www.youtube.com/watch?v=..."
 soundcloud: "https://soundcloud.com/..."
 cover_image: "/assets/images/my-cover.jpg"

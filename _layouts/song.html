@@ -21,6 +21,9 @@ layout: default
         </div>
       {% endif %}
     </div>
+    {% if page.copyright_date %}
+      <div class="song-copyright">&copy; {{ page.copyright_date }} {{ site.author }}</div>
+    {% endif %}
   </header>
 
   {% if page.cover_image %}

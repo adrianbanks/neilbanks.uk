@@ -1,6 +1,7 @@
 ---
 title: "Down by the Harbour"
 date: 2023-08-04
+copyright_date: 2018
 tags:
   - folk
   - sea-shanty

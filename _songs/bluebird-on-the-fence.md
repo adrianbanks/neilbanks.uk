@@ -1,6 +1,7 @@
 ---
 title: "Bluebird on the Fence"
 date: 2024-05-12
+copyright_date: 2020
 tags:
   - folk
   - acoustic

@@ -382,6 +382,12 @@ body {
   font-size: 0.9rem;
 }
 
+.song-copyright {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .song-tags {
   display: flex;
   flex-wrap: wrap;

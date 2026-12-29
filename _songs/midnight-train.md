@@ -1,6 +1,7 @@
 ---
 title: "Midnight Train"
 date: 2026-01-08
+copyright_date: 2026
 youtube: "https://youtu.be/dQw4w9WgXcQ"
 tags:
   - blues
