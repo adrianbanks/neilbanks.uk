@@ -1,0 +1,80 @@
+---
+layout: default
+title: Songs
+---
+<div class="home-header">
+  <h1>Songs</h1>
+  <div class="sort-controls" role="group" aria-label="Sort songs">
+    <button type="button" class="sort-btn active" data-sort="alpha">A&ndash;Z</button>
+    <button type="button" class="sort-btn" data-sort="date">Newest First</button>
+  </div>
+</div>
+
+{% assign sorted_songs = site.songs | sort: "title" %}
+<ul id="song-list" class="song-list">
+  {% for song in sorted_songs %}
+    <li
+      class="song-card"
+      data-title="{{ song.title | downcase | escape }}"
+      data-date="{% if song.date %}{{ song.date | date: '%Y-%m-%d' }}{% endif %}"
+    >
+      <a href="{{ song.url | relative_url }}" class="song-card-link">
+        <div class="song-card-main">
+          {% if song.cover_image %}
+            {% if song.cover_image contains '://' %}
+              <img src="{{ song.cover_image }}" alt="" class="song-card-thumb" loading="lazy">
+            {% else %}
+              <img src="{{ song.cover_image | relative_url }}" alt="" class="song-card-thumb" loading="lazy">
+            {% endif %}
+          {% endif %}
+          <div>
+            <h2 class="song-card-title">{{ song.title }}</h2>
+            <div class="song-card-meta">
+              {% if song.date %}
+                <span>{{ song.date | date: "%B %-d, %Y" }}</span>
+              {% endif %}
+              {% if song.tags and song.tags.size > 0 %}
+                {% for tag in song.tags %}
+                  <span class="tag">{{ tag }}</span>
+                {% endfor %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+<script>
+  (function () {
+    const list = document.getElementById("song-list");
+    const buttons = document.querySelectorAll(".sort-btn");
+    if (!list || !buttons.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const mode = btn.getAttribute("data-sort");
+        buttons.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+
+        const items = Array.from(list.children);
+        items.sort(function (a, b) {
+          if (mode === "date") {
+            const dateA = a.getAttribute("data-date") || "";
+            const dateB = b.getAttribute("data-date") || "";
+            if (!dateA && !dateB) {
+              return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
+            }
+            if (!dateA) return 1;
+            if (!dateB) return -1;
+            return dateB.localeCompare(dateA);
+          }
+          return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
+        });
+
+        items.forEach(function (item) { list.appendChild(item); });
+      });
+    });
+  })();
+</script>

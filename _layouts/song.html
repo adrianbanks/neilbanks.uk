@@ -1,0 +1,82 @@
+---
+layout: default
+---
+<article class="song-page">
+  <a href="{{ '/' | relative_url }}" class="back-link">&larr; All Songs</a>
+
+  <header class="song-header">
+    <h1 class="song-title">{{ page.title }}</h1>
+    <div class="song-meta">
+      {% if page.date %}
+        <time datetime="{{ page.date | date_to_xmlschema }}" class="song-date">
+          {{ page.date | date: "%B %-d, %Y" }}
+        </time>
+      {% endif %}
+      {% if page.tags and page.tags.size > 0 %}
+        <div class="song-tags">
+          {% for tag in page.tags %}
+            <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if page.cover_image %}
+    <div class="song-cover">
+      {% if page.cover_image contains '://' %}
+        <img src="{{ page.cover_image }}" alt="Cover art for {{ page.title }}">
+      {% else %}
+        <img src="{{ page.cover_image | relative_url }}" alt="Cover art for {{ page.title }}">
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if page.youtube or page.soundcloud %}
+    <section class="song-media" aria-label="Audio and Video">
+      {% if page.youtube %}
+        {% assign yt_id = page.youtube %}
+        {% if page.youtube contains 'v=' %}
+          {% assign yt_parts = page.youtube | split: 'v=' %}
+          {% assign yt_id = yt_parts[1] | split: '&' | first %}
+        {% elsif page.youtube contains 'youtu.be/' %}
+          {% assign yt_parts = page.youtube | split: 'youtu.be/' %}
+          {% assign yt_id = yt_parts[1] | split: '?' | first %}
+        {% elsif page.youtube contains '/embed/' %}
+          {% assign yt_parts = page.youtube | split: '/embed/' %}
+          {% assign yt_id = yt_parts[1] | split: '?' | first %}
+        {% endif %}
+        <div class="media-embed youtube-embed">
+          <iframe
+            src="https://www.youtube.com/embed/{{ yt_id }}"
+            title="{{ page.title }} on YouTube"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      {% endif %}
+
+      {% if page.soundcloud %}
+        <div class="media-embed soundcloud-embed">
+          <iframe
+            width="100%"
+            height="166"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            title="{{ page.title }} on SoundCloud"
+            src="https://w.soundcloud.com/player/?url={{ page.soundcloud | url_encode }}&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true">
+          </iframe>
+        </div>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section class="song-lyrics">
+    <h2>Lyrics</h2>
+    <div class="lyrics-content">
+      {{ content }}
+    </div>
+  </section>
+</article>

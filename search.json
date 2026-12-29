@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+  {% for song in site.songs %}
+    {
+      "title": {{ song.title | jsonify }},
+      "url": {{ song.url | relative_url | jsonify }},
+      "date": {% if song.date %}{{ song.date | date: "%B %-d, %Y" | jsonify }}{% else %}""{% endif %},
+      "tags": {{ song.tags | join: " " | jsonify }},
+      "lyrics": {{ song.content | strip_html | normalize_whitespace | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
