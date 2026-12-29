@@ -6,7 +6,7 @@ layout: null
     {
       "title": {{ song.title | jsonify }},
       "url": {{ song.url | relative_url | jsonify }},
-      "date": {% if song.date %}{{ song.date | date: "%-d %B %Y" | jsonify }}{% else %}""{% endif %},
+      "date": {% if song.year %}{{ song.year | append: "" | slice: 0, 4 | jsonify }}{% else %}""{% endif %},
       "tags": {{ song.tags | join: " " | jsonify }},
       "lyrics": {{ song.content | strip_html | normalize_whitespace | jsonify }}
     }{% unless forloop.last %},{% endunless %}

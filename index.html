@@ -16,7 +16,7 @@ title: Songs
     <li
       class="song-card"
       data-title="{{ song.title | downcase | escape }}"
-      data-date="{% if song.date %}{{ song.date | date: '%Y-%m-%d' }}{% endif %}"
+      data-date="{% if song.year %}{{ song.year }}{% endif %}"
     >
       <div class="song-card-link">
         <div class="song-card-main">
@@ -34,9 +34,6 @@ title: Songs
               <a href="{{ song.url | relative_url }}" class="song-title-link">{{ song.title }}</a>
             </h2>
             <div class="song-card-meta">
-              {% if song.date %}
-                <span>{{ song.date | date: "%-d %B %Y" }}</span>
-              {% endif %}
               {% if song.tags and song.tags.size > 0 %}
                 {% for tag in song.tags %}
                   {% assign encoded_tag = tag | url_encode %}

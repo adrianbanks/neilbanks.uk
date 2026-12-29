@@ -10,7 +10,7 @@ A simple Jekyll website for sharing songs, audio/video embeds, and lyrics, deplo
 ```markdown
 ---
 title: "My New Song"
-date: 2026-03-15
+year: 2026
 youtube: "https://www.youtube.com/watch?v=..."
 soundcloud: "https://soundcloud.com/..."
 cover_image: "/assets/images/my-cover.jpg"
@@ -24,7 +24,7 @@ Each new line will appear on its own line.
 Leave a blank line between verses.
 ```
 
-3. **Optional fields:** You can remove any field you don't need (`date`, `youtube`, `soundcloud`, `cover_image`, `tags`). Only `title` is required.
+3. **Optional fields:** You can remove any field you don't need (`year`, `youtube`, `soundcloud`, `cover_image`, `tags`). Only `title` is required.
 4. Commit and push your changes to the `main` branch. GitHub Actions will automatically rebuild and publish the site.
 
 ## GitHub Pages Setup

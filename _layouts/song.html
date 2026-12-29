@@ -6,8 +6,8 @@ layout: default
 
   <header class="song-header">
     <h1 class="song-title">{{ page.title }}</h1>
-    {% if page.date %}
-      <div class="song-copyright">&copy; {{ page.date | date: "%Y" }} {{ site.author }}</div>
+    {% if page.year %}
+      <div class="song-copyright">&copy; {{ page.year | append: "" | slice: 0, 4 }} {{ site.author }}</div>
     {% endif %}
     {% if page.tags and page.tags.size > 0 %}
       <div class="song-meta">

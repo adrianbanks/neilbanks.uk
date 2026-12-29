@@ -1,6 +1,6 @@
 ---
 title: "City Lights Fade"
-date: 2025-01-19
+year: 2025-01-19
 youtube: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 tags:
   - rock

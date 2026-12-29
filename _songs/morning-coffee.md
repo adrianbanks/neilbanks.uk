@@ -1,6 +1,6 @@
 ---
 title: "Morning Coffee"
-date: 2026-02-03
+year: 2026-02-03
 soundcloud: "https://soundcloud.com/forss/flickermood"
 tags:
   - blues

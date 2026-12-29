@@ -1,7 +1,6 @@
 ---
 title: "Old Oak Tree"
-date: 2021-07-29
-copyright_date: 2016
+year: 2021-01-01
 tags:
   - folk
   - acoustic
