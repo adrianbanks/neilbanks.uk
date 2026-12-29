@@ -73,9 +73,37 @@ layout: default
   {% endif %}
 
   <section class="song-lyrics">
-    <h2>Lyrics</h2>
-    <div class="lyrics-content">
+    <div class="lyrics-header">
+      <h2>Lyrics</h2>
+      <button type="button" id="toggle-chords" class="sort-btn" hidden>Hide Chords</button>
+    </div>
+    <div class="lyrics-content" id="lyrics-content">
       {{ content }}
     </div>
   </section>
 </article>
+
+<script>
+  (function () {
+    const lyricsEl = document.getElementById("lyrics-content");
+    const toggleBtn = document.getElementById("toggle-chords");
+    if (!lyricsEl || !toggleBtn) return;
+
+    const chordRegex = /\[([A-G][#b]?(?:m|maj|min|dim|aug|sus|add)?[0-9]*(?:\/[A-G][#b]?)?)\]/g;
+    if (!chordRegex.test(lyricsEl.textContent)) return;
+
+    lyricsEl.classList.add("has-chords");
+    toggleBtn.hidden = false;
+
+    chordRegex.lastIndex = 0;
+    lyricsEl.innerHTML = lyricsEl.innerHTML.replace(
+      chordRegex,
+      '<span class="chord-anchor"><span class="chord">$1</span></span>'
+    );
+
+    toggleBtn.addEventListener("click", function () {
+      const hidden = lyricsEl.classList.toggle("hide-chords");
+      toggleBtn.textContent = hidden ? "Show Chords" : "Hide Chords";
+    });
+  })();
+</script>

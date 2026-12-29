@@ -21,6 +21,8 @@ tags:
 Write your lyrics here.
 Each new line will appear on its own line.
 
+You can also add inline chords like `[G]Write your [C]lyrics [D]here`.
+
 Leave a blank line between verses.
 ```
 
