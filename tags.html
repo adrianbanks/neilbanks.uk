@@ -40,7 +40,7 @@ permalink: /tags/
             </h2>
             <div class="song-card-meta">
               {% if song.date %}
-                <span>{{ song.date | date: "%B %-d, %Y" }}</span>
+                <span>{{ song.date | date: "%-d %B %Y" }}</span>
               {% endif %}
               {% if song.tags and song.tags.size > 0 %}
                 {% for tag in song.tags %}

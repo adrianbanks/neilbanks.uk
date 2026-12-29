@@ -9,7 +9,7 @@ layout: default
     <div class="song-meta">
       {% if page.date %}
         <time datetime="{{ page.date | date_to_xmlschema }}" class="song-date">
-          {{ page.date | date: "%B %-d, %Y" }}
+          {{ page.date | date: "%-d %B %Y" }}
         </time>
       {% endif %}
       {% if page.tags and page.tags.size > 0 %}
