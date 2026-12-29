@@ -1,6 +1,6 @@
 ---
 title: "Fields of Gold and Green"
-year: 2022-01-01
+year: 2022
 tags:
   - country
   - acoustic

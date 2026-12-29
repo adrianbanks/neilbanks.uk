@@ -1,6 +1,6 @@
 ---
 title: "Silver Lining"
-year: 2025-12-01
+year: 2025
 tags:
   - indie
   - acoustic

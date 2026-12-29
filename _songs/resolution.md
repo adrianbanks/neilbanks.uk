@@ -1,6 +1,6 @@
 ---
 title: "Resolution"
-year: 2025-01-01
+year: 2025
 ---
 [Intro]
 [D] [G] [D]

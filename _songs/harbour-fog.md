@@ -1,6 +1,6 @@
 ---
 title: "Harbour Fog"
-year: 2023-03-01
+year: 2023
 tags:
   - ambient
   - folk

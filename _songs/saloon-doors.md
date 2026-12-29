@@ -1,6 +1,6 @@
 ---
 title: "Saloon Doors"
-year: 2021-01-01
+year: 2021
 ---
 [Verse]
 Some days the rain cascades on rows of windows

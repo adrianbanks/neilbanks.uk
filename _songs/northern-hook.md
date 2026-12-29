@@ -1,6 +1,6 @@
 ---
 title: "Northern Hook"
-year: 2025-01-01
+year: 2025
 ---
 My love for you started with Doby Gray
 He got me Out on the floor

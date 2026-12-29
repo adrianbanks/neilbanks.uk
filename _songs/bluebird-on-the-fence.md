@@ -1,6 +1,6 @@
 ---
 title: "Bluebird on the Fence"
-year: 2024-01-01
+year: 2024
 tags:
   - folk
   - acoustic

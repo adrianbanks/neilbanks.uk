@@ -1,6 +1,6 @@
 ---
 title: "Gravel Road Home"
-year: 2024-11-02
+year: 2024
 tags:
   - country
   - blues

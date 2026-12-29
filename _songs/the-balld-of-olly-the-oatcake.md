@@ -1,6 +1,6 @@
 ---
 title: "The Ballad of Olly the Oatcake"
-year: 2021-01-01
+year: 2021
 youtube: "https://www.youtube.com/watch?v=X6JIrm85I7o"
 ---
 [Verse]

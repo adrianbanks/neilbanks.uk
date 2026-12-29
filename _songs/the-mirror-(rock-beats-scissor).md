@@ -1,6 +1,6 @@
 ---
 title: "The Mirror (Rock Beats Scissor)"
-year: 2021-01-01
+year: 2021
 ---
 
 [Intro]

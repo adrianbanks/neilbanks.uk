@@ -1,6 +1,6 @@
 ---
 title: "Echoes in the Hall"
-year: 2025-06-22
+year: 2025
 soundcloud: "https://soundcloud.com/forss/flickermood"
 tags:
   - instrumental

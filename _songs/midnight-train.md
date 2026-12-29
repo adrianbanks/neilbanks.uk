@@ -1,6 +1,6 @@
 ---
 title: "Midnight Train"
-year: 2026-01-08
+year: 2026
 copyright_date: 2026
 youtube: "https://youtu.be/dQw4w9WgXcQ"
 tags:

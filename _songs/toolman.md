@@ -1,6 +1,6 @@
 ---
 title: "Toolman"
-year: 2025-01-01
+year: 2025
 ---
 [Chorus]
 Hey I’m your local toolman

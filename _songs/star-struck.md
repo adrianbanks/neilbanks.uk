@@ -1,6 +1,6 @@
 ---
 title: "Star Struck"
-year: 2025-01-01
+year: 2025
 ---
 [Verse]
 Johnny was never the wild one

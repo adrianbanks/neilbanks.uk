@@ -1,6 +1,6 @@
 ---
 title: "Autumn Rain"
-year: 2025-10-14
+year: 2025
 cover_image: "/assets/images/autumn-rain.svg"
 youtube: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 tags:
