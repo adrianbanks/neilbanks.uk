@@ -3,7 +3,7 @@ description: "A collection of songs and lyrics by Neil Banks."
 author: "Neil Banks"
 copyright_year: "2026"
 url: "" # e.g. https://neilbanks.uk
-baseurl: "" # Leave empty for custom domain or username.github.io; set to /repo-name for project pages
+baseurl: "/neilbanks.uk" # Leave empty for custom domain or username.github.io; set to /repo-name for project pages
 
 markdown: kramdown
 highlighter: rouge
