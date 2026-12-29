@@ -1,4 +1,4 @@
-# Neil Banks' Songs
+# Songs by Neil Banks
 
 A simple Jekyll website for sharing songs, audio/video embeds, and lyrics, deployed automatically to GitHub Pages.
 
