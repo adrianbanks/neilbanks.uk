@@ -18,30 +18,35 @@ title: Songs
       data-title="{{ song.title | downcase | escape }}"
       data-date="{% if song.date %}{{ song.date | date: '%Y-%m-%d' }}{% endif %}"
     >
-      <a href="{{ song.url | relative_url }}" class="song-card-link">
+      <div class="song-card-link">
         <div class="song-card-main">
           {% if song.cover_image %}
-            {% if song.cover_image contains '://' %}
-              <img src="{{ song.cover_image }}" alt="" class="song-card-thumb" loading="lazy">
-            {% else %}
-              <img src="{{ song.cover_image | relative_url }}" alt="" class="song-card-thumb" loading="lazy">
-            {% endif %}
+            <a href="{{ song.url | relative_url }}">
+              {% if song.cover_image contains '://' %}
+                <img src="{{ song.cover_image }}" alt="" class="song-card-thumb" loading="lazy">
+              {% else %}
+                <img src="{{ song.cover_image | relative_url }}" alt="" class="song-card-thumb" loading="lazy">
+              {% endif %}
+            </a>
           {% endif %}
           <div>
-            <h2 class="song-card-title">{{ song.title }}</h2>
+            <h2 class="song-card-title">
+              <a href="{{ song.url | relative_url }}" class="song-title-link">{{ song.title }}</a>
+            </h2>
             <div class="song-card-meta">
               {% if song.date %}
                 <span>{{ song.date | date: "%B %-d, %Y" }}</span>
               {% endif %}
               {% if song.tags and song.tags.size > 0 %}
                 {% for tag in song.tags %}
-                  <span class="tag">{{ tag }}</span>
+                  {% assign encoded_tag = tag | url_encode %}
+                  <a href="{{ '/tags/?tag=' | append: encoded_tag | relative_url }}" class="tag tag-link">{{ tag }}</a>
                 {% endfor %}
               {% endif %}
             </div>
           </div>
         </div>
-      </a>
+      </div>
     </li>
   {% endfor %}
 </ul>

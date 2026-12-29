@@ -15,7 +15,8 @@ layout: default
       {% if page.tags and page.tags.size > 0 %}
         <div class="song-tags">
           {% for tag in page.tags %}
-            <span class="tag">{{ tag }}</span>
+            {% assign encoded_tag = tag | url_encode %}
+            <a href="{{ '/tags/?tag=' | append: encoded_tag | relative_url }}" class="tag tag-link">{{ tag }}</a>
           {% endfor %}
         </div>
       {% endif %}

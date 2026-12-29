@@ -1,0 +1,98 @@
+---
+layout: default
+title: Tags
+permalink: /tags/
+---
+<div class="home-header">
+  <h1 id="tag-heading">All Tags</h1>
+  <a href="{{ '/' | relative_url }}" class="back-link" style="margin-bottom: 0;">&larr; All Songs</a>
+</div>
+
+{% assign all_tags = site.songs | map: "tags" | compact | uniq | sort %}
+<div class="tag-cloud" aria-label="Filter by tag">
+  {% for tag in all_tags %}
+    {% assign encoded_tag = tag | url_encode %}
+    <a href="{{ '/tags/?tag=' | append: encoded_tag | relative_url }}" class="tag tag-link" data-tag="{{ tag | downcase | escape }}">{{ tag }}</a>
+  {% endfor %}
+</div>
+
+<ul id="tagged-song-list" class="song-list" style="margin-top: 1.5rem;">
+  {% assign sorted_songs = site.songs | sort: "title" %}
+  {% for song in sorted_songs %}
+    <li
+      class="song-card"
+      data-tags="{{ song.tags | join: ',' | downcase | escape }}"
+    >
+      <div class="song-card-link">
+        <div class="song-card-main">
+          {% if song.cover_image %}
+            <a href="{{ song.url | relative_url }}">
+              {% if song.cover_image contains '://' %}
+                <img src="{{ song.cover_image }}" alt="" class="song-card-thumb" loading="lazy">
+              {% else %}
+                <img src="{{ song.cover_image | relative_url }}" alt="" class="song-card-thumb" loading="lazy">
+              {% endif %}
+            </a>
+          {% endif %}
+          <div>
+            <h2 class="song-card-title">
+              <a href="{{ song.url | relative_url }}" class="song-title-link">{{ song.title }}</a>
+            </h2>
+            <div class="song-card-meta">
+              {% if song.date %}
+                <span>{{ song.date | date: "%B %-d, %Y" }}</span>
+              {% endif %}
+              {% if song.tags and song.tags.size > 0 %}
+                {% for tag in song.tags %}
+                  {% assign encoded_tag = tag | url_encode %}
+                  <a href="{{ '/tags/?tag=' | append: encoded_tag | relative_url }}" class="tag tag-link">{{ tag }}</a>
+                {% endfor %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+
+<p id="no-tagged-songs" class="search-no-results" hidden>No songs found with this tag.</p>
+
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const activeTag = (params.get("tag") || "").trim();
+    const heading = document.getElementById("tag-heading");
+    const items = document.querySelectorAll("#tagged-song-list .song-card");
+    const emptyMsg = document.getElementById("no-tagged-songs");
+    const tagLinks = document.querySelectorAll(".tag-cloud .tag-link");
+
+    if (!activeTag) {
+      return;
+    }
+
+    const activeLower = activeTag.toLowerCase();
+    heading.textContent = 'Songs tagged "' + activeTag + '"';
+
+    tagLinks.forEach(function (link) {
+      if ((link.getAttribute("data-tag") || "") === activeLower) {
+        link.classList.add("active");
+      }
+    });
+
+    let visibleCount = 0;
+    items.forEach(function (item) {
+      const tags = (item.getAttribute("data-tags") || "").split(",").map(function (t) { return t.trim(); });
+      if (tags.includes(activeLower)) {
+        item.hidden = false;
+        visibleCount++;
+      } else {
+        item.hidden = true;
+      }
+    });
+
+    if (visibleCount === 0 && emptyMsg) {
+      emptyMsg.hidden = false;
+    }
+  })();
+</script>
