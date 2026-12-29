@@ -121,7 +121,14 @@ layout: default
         }
         return line.replace(
           chordRegex,
-          '<span class="chord-anchor"><span class="chord">$1</span></span>'
+          function (match, chord, offset, str) {
+            const rawAfter = str.slice(offset + match.length);
+            const after = rawAfter.replace(/<[^>]+>/g, "");
+            const atLineEnd = after.trim() === "";
+            const beforeAnotherChord = /^\s*\[/.test(rawAfter);
+            const cls = beforeAnotherChord ? "chord-anchor chord-spaced" : "chord-anchor";
+            return '<span class="' + cls + '"><span class="chord">' + chord + '</span>' + (atLineEnd ? '&nbsp;' : '') + '</span>';
+          }
         );
       })
       .join("\n");

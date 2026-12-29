@@ -485,6 +485,10 @@ body {
   display: inline;
 }
 
+.chord-spaced {
+  padding-right: 1.4em;
+}
+
 .chord {
   position: absolute;
   top: -1.15em;
