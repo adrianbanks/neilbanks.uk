@@ -90,6 +90,16 @@ layout: default
     if (!lyricsEl || !toggleBtn) return;
 
     const chordRegex = /\[([A-G][#b]?(?:m|maj|min|dim|aug|sus|add)?[0-9]*(?:\/[A-G][#b]?)?)\]/g;
+    const sectionRegex = /(^|\n|<p>|<br\s*\/?>)\s*\[([^\]]+)\]\s*(?=\n|<\/p>|<br|$)/g;
+
+    if (sectionRegex.test(lyricsEl.innerHTML)) {
+      sectionRegex.lastIndex = 0;
+      lyricsEl.innerHTML = lyricsEl.innerHTML.replace(
+        sectionRegex,
+        '$1<span class="section-label">$2</span>'
+      );
+    }
+
     if (!chordRegex.test(lyricsEl.textContent)) return;
 
     lyricsEl.classList.add("has-chords");

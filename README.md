@@ -21,7 +21,7 @@ tags:
 Write your lyrics here.
 Each new line will appear on its own line.
 
-You can also add inline chords like `[G]Write your [C]lyrics [D]here`.
+You can also add inline chords like `[G]Write your [C]lyrics [D]here`, and label sections on their own line like `[Verse 1]` or `[Chorus]`.
 
 Leave a blank line between verses.
 ```
