@@ -106,10 +106,25 @@ layout: default
     toggleBtn.hidden = false;
 
     chordRegex.lastIndex = 0;
-    lyricsEl.innerHTML = lyricsEl.innerHTML.replace(
-      chordRegex,
-      '<span class="chord-anchor"><span class="chord">$1</span></span>'
-    );
+    lyricsEl.innerHTML = lyricsEl.innerHTML
+      .split("\n")
+      .map(function (line) {
+        const plain = line.replace(/<[^>]+>/g, "").replace(chordRegex, "").trim();
+        chordRegex.lastIndex = 0;
+        const hasChords = chordRegex.test(line);
+        chordRegex.lastIndex = 0;
+        if (hasChords && plain === "") {
+          return line.replace(
+            chordRegex,
+            '<span class="chord-inline">$1</span>'
+          );
+        }
+        return line.replace(
+          chordRegex,
+          '<span class="chord-anchor"><span class="chord">$1</span></span>'
+        );
+      })
+      .join("\n");
 
     toggleBtn.addEventListener("click", function () {
       const hidden = lyricsEl.classList.toggle("hide-chords");

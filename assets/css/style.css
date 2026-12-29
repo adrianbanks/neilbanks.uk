@@ -497,8 +497,17 @@ body {
   pointer-events: none;
 }
 
-.lyrics-content.hide-chords .chord {
+.lyrics-content.hide-chords .chord,
+.lyrics-content.hide-chords .chord-inline {
   display: none;
+}
+
+.chord-inline {
+  display: inline-block;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 0.5rem;
 }
 
 .section-label {
