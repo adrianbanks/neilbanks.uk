@@ -5,8 +5,8 @@ title: Songs
 <div class="home-header">
   <h1>Songs</h1>
   <div class="sort-controls" role="group" aria-label="Sort songs">
-    <button type="button" class="sort-btn active" data-sort="alpha">A&ndash;Z</button>
-    <button type="button" class="sort-btn" data-sort="date">Newest First</button>
+    <button type="button" class="sort-btn" data-sort="alpha">A&ndash;Z</button>
+    <button type="button" class="sort-btn active" data-sort="date">Newest First</button>
   </div>
 </div>
 
@@ -57,28 +57,33 @@ title: Songs
     const buttons = document.querySelectorAll(".sort-btn");
     if (!list || !buttons.length) return;
 
+    function sortList(mode) {
+      const items = Array.from(list.children);
+      items.sort(function (a, b) {
+        if (mode === "date") {
+          const dateA = a.getAttribute("data-date") || "";
+          const dateB = b.getAttribute("data-date") || "";
+          if (!dateA && !dateB) {
+            return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
+          }
+          if (!dateA) return 1;
+          if (!dateB) return -1;
+          return dateB.localeCompare(dateA);
+        }
+        return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
+      });
+
+      items.forEach(function (item) { list.appendChild(item); });
+    }
+
+    sortList("date");
+
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         const mode = btn.getAttribute("data-sort");
         buttons.forEach(function (b) { b.classList.remove("active"); });
         btn.classList.add("active");
-
-        const items = Array.from(list.children);
-        items.sort(function (a, b) {
-          if (mode === "date") {
-            const dateA = a.getAttribute("data-date") || "";
-            const dateB = b.getAttribute("data-date") || "";
-            if (!dateA && !dateB) {
-              return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
-            }
-            if (!dateA) return 1;
-            if (!dateB) return -1;
-            return dateB.localeCompare(dateA);
-          }
-          return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
-        });
-
-        items.forEach(function (item) { list.appendChild(item); });
+        sortList(mode);
       });
     });
   })();
