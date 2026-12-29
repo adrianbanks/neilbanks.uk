@@ -1,5 +1,5 @@
 ---
-title: "Morning Coffee"
+title: "Morning Coffee (example)"
 year: 2026
 soundcloud: "https://soundcloud.com/forss/flickermood"
 tags:

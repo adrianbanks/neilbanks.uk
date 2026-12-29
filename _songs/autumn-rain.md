@@ -1,5 +1,5 @@
 ---
-title: "Autumn Rain"
+title: "Autumn Rain (example)"
 year: 2025
 cover_image: "/assets/images/autumn-rain.svg"
 youtube: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"

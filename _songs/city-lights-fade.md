@@ -1,5 +1,5 @@
 ---
-title: "City Lights Fade"
+title: "City Lights Fade (example)"
 year: 2025
 youtube: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 tags:

@@ -1,5 +1,5 @@
 ---
-title: "Bluebird on the Fence"
+title: "Bluebird on the Fence (example)"
 year: 2024
 tags:
   - folk

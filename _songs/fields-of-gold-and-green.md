@@ -1,5 +1,5 @@
 ---
-title: "Fields of Gold and Green"
+title: "Fields of Gold and Green (example)"
 year: 2022
 tags:
   - country

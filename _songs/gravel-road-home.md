@@ -1,5 +1,5 @@
 ---
-title: "Gravel Road Home"
+title: "Gravel Road Home (example)"
 year: 2024
 tags:
   - country

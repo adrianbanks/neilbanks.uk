@@ -1,5 +1,5 @@
 ---
-title: "Midnight Train"
+title: "Midnight Train (example)"
 year: 2026
 copyright_date: 2026
 youtube: "https://youtu.be/dQw4w9WgXcQ"

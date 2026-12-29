@@ -1,5 +1,5 @@
 ---
-title: "Silver Lining"
+title: "Silver Lining (example)"
 year: 2025
 tags:
   - indie

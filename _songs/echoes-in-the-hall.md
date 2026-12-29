@@ -1,5 +1,5 @@
 ---
-title: "Echoes in the Hall"
+title: "Echoes in the Hall (example)"
 year: 2025
 soundcloud: "https://soundcloud.com/forss/flickermood"
 tags:
